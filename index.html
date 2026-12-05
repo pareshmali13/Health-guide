@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#247a55">
+<meta name="description" content="A simple vegetarian food, water, movement and healthy habits journal.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>My Healthy Life</title>
+<style>
+:root{color-scheme:light;--green:#247a55;--bg:#f3f8f3;--card:#fff;--ink:#183328;--muted:#63756b;--line:#dce9df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,sans-serif}
+header{background:var(--green);color:white;padding:22px 18px 18px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:25px}header p{margin:5px 0 0;opacity:.9;font-size:14px}
+main{max-width:720px;margin:auto;padding:14px 14px 90px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}
+nav button,.btn{border:0;border-radius:12px;padding:11px 8px;font-weight:650;background:#e3eee6;color:var(--ink)}
+nav button.active,.btn.primary{background:var(--green);color:white}
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0;box-shadow:0 2px 8px #18332808}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.metric{background:#eff6f0;border-radius:13px;padding:12px}.metric strong{display:block;font-size:23px}.muted,small{color:var(--muted)}
+h2{font-size:19px;margin:3px 0 10px}label{display:block;font-weight:600;font-size:14px;margin:10px 0 5px}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:inherit}
+.btn{width:100%;margin-top:12px;cursor:pointer}.btn.secondary{background:#edf3ee}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}.hidden{display:none!important}
+.progress{height:8px;background:var(--line);border-radius:10px;overflow:hidden}.progress span{display:block;height:100%;background:var(--green);width:0}
+.check{display:flex;gap:10px;align-items:center;padding:9px 0}.check input{width:20px;height:20px}
+.notice{font-size:13px;color:var(--muted);line-height:1.45}
+.del{border:0;background:transparent;color:#a33;padding:6px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
+@media(min-width:600px){main{padding-top:22px}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><h1>🌱 My Healthy Life</h1><p>A little journal for nourishing food, movement and everyday wellbeing.</p></header>
+<main>
+<div class="grid">
+ <div class="metric"><small>Food entries today</small><strong id="count">0</strong></div>
+ <div class="metric"><small>Protein logged</small><strong id="protein">0 g</strong></div>
+ <div class="metric"><small>Water glasses</small><strong id="water">0</strong></div>
+ <div class="metric"><small>Movement</small><strong id="minutes">0 min</strong></div>
+</div>
+<nav>
+<button class="active" data-page="home">🏠 Home</button><button data-page="food">🥗 Food</button><button data-page="move">🚶 Move</button><button data-page="habits">✓ Habits</button>
+</nav>
+<section id="home">
+ <div class="card"><h2>Today's journal</h2><div id="todayFood" class="muted">No food entries yet.</div><button class="btn primary" data-open="food">Add food</button></div>
+ <div class="card"><h2>Water</h2><p class="muted">Record a glass whenever you have water. Your needs vary through the day.</p><div class="row"><span id="waterLabel">0 glasses logged</span><button class="btn primary" style="width:auto;margin:0" id="addWater">+ Add glass</button></div></div>
+ <div class="card"><h2>A gentle reminder 💚</h2><p class="notice">Eat regular, satisfying meals. Food does not need to be earned through exercise, and this app does not set a weight-loss or calorie limit.</p></div>
+</section>
+<section id="food" class="hidden">
+ <div class="card"><h2>Add food</h2>
+ <label for="foodName">Food</label><select id="foodName">
+ <option value="Poha|2.5">Poha</option><option value="Cooked rice|2.7">Cooked rice</option><option value="Roti|8">Roti (medium)</option><option value="Cooked dal|7">Cooked dal</option><option value="Boiled chana|8.5">Boiled chana</option><option value="Peanuts|25.8">Peanuts</option><option value="Cooked soya chunks|15">Cooked soya chunks</option><option value="Curd|3.5">Curd</option><option value="Banana|1.1">Banana</option><option value="Guava|2.6">Guava</option><option value="Moong sprouts|3">Moong sprouts</option><option value="Idli|2">Idli</option><option value="Bhindi sabzi|2">Bhindi sabzi</option><option value="Besan chilla|7">Besan chilla</option><option value="Vegetable sandwich|7">Vegetable sandwich</option><option value="Other food|0">Other food (protein unknown)</option>
+ </select>
+ <label for="qty">Quantity (grams)</label><input id="qty" type="number" min="1" value="100">
+ <label for="meal">Meal</label><select id="meal"><option>Breakfast</option><option>Lunch</option><option>Snack</option><option>Dinner</option></select>
+ <p class="notice" id="estimate">Estimated protein: 2.5 g per 100 g. Values vary by recipe.</p>
+ <button class="btn primary" id="saveFood">Save food entry</button></div>
+ <div class="card"><h2>Food entries</h2><div id="foodList" class="muted">Nothing logged today.</div><button class="btn secondary" id="clearFood">Clear today's food entries</button></div>
+</section>
+<section id="move" class="hidden">
+ <div class="card"><h2>Log enjoyable movement</h2>
+ <label for="activity">Activity</label><select id="activity"><option>Walking</option><option>Dancing</option><option>Cycling</option><option>Yoga</option><option>Stretching</option><option>Playing a sport</option><option>Bodyweight exercises</option></select>
+ <label for="duration">Minutes</label><input id="duration" type="number" min="1" value="20">
+ <button class="btn primary" id="saveActivity">Save activity</button></div>
+ <div class="card"><h2>Today's movement</h2><div id="activityList" class="muted">No activity logged.</div></div>
+ <p class="notice">Choose activities you enjoy, take breaks and stop if you feel unwell. Exercise is for wellbeing, not to cancel out food.</p>
+</section>
+<section id="habits" class="hidden">
+ <div class="card"><h2>Healthy habits</h2><p class="muted">Tick what you manage today. Every day can look different.</p>
+ <div id="habitList">
+ <label class="check"><input type="checkbox"> Ate regular, satisfying meals</label>
+ <label class="check"><input type="checkbox"> Included fruits or vegetables</label>
+ <label class="check"><input type="checkbox"> Included a protein-rich food</label>
+ <label class="check"><input type="checkbox"> Drank water regularly</label>
+ <label class="check"><input type="checkbox"> Enjoyed some movement</label>
+ <label class="check"><input type="checkbox"> Took time to relax</label>
+ <label class="check"><input type="checkbox"> Made time for enough sleep</label>
+ </div><p id="habitCount" class="muted">0 of 7 checked</p><div class="progress"><span id="habitBar"></span></div>
+ <button class="btn secondary" id="resetHabits">Reset checklist</button></div>
+</section>
+<footer>My Healthy Life · Your entries are stored on this device in this browser.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+let state={date:today(),foods:[],activities:[],water:0};
+try{const old=JSON.parse(localStorage.getItem('mhl-data')||'null');if(old&&old.date===today())state=old;}catch(e){}
+function persist(){localStorage.setItem('mhl-data',JSON.stringify(state));render()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ $('count').textContent=state.foods.length;
+ $('protein').textContent=state.foods.reduce((n,f)=>n+f.protein,0).toFixed(1)+' g';
+ $('water').textContent=state.water;
+ $('waterLabel').textContent=state.water+' glasses logged';
+ $('minutes').textContent=state.activities.reduce((n,a)=>n+a.mins,0)+' min';
+ $('todayFood').innerHTML=state.foods.length?state.foods.slice(-4).map(f=>`${esc(f.name)} · ${f.qty} g`).join('<br>'):'No food entries yet.';
+ $('foodList').innerHTML=state.foods.length?state.foods.map((f,i)=>`<div class="row"><span><b>${esc(f.name)}</b><br><small>${esc(f.meal)} · ${f.qty} g · ${f.protein.toFixed(1)} g protein</small></span><button class="del" data-food-del="${i}">Remove</button></div>`).join(''):'Nothing logged today.';
+ $('activityList').innerHTML=state.activities.length?state.activities.map((a,i)=>`<div class="row"><span>${esc(a.name)} · ${a.mins} min</span><button class="del" data-act-del="${i}">Remove</button></div>`).join(''):'No activity logged.';
+ document.querySelectorAll('[data-food-del]').forEach(b=>b.onclick=()=>{state.foods.splice(+b.dataset.foodDel,1);persist()});
+ document.querySelectorAll('[data-act-del]').forEach(b=>b.onclick=()=>{state.activities.splice(+b.dataset.actDel,1);persist()});
+}
+function show(page){document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==page));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page))}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.page));
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>show(b.dataset.open));
+$('foodName').onchange=$('qty').oninput=()=>{let [name,p]=$('foodName').value.split('|');$('estimate').textContent=name==='Other food'?'Protein estimate unavailable.':'Estimated protein: '+(Number(p)*Number($('qty').value||0)/100).toFixed(1)+' g. Values vary by recipe.'};
+$('saveFood').onclick=()=>{let [name,p]=$('foodName').value.split('|'),qty=Number($('qty').value);if(!qty||qty<1)return alert('Enter a valid quantity.');state.foods.push({name,qty,meal:$('meal').value,protein:Number(p)*qty/100});persist()};
+$('clearFood').onclick=()=>{if(confirm("Clear today's food entries?")){state.foods=[];persist()}};
+$('addWater').onclick=()=>{state.water++;persist()};
+$('saveActivity').onclick=()=>{let mins=Number($('duration').value);if(!mins||mins<1)return alert('Enter a valid duration.');state.activities.push({name:$('activity').value,mins});persist()};
+function habits(){let n=[...document.querySelectorAll('#habitList input')].filter(x=>x.checked).length;$('habitCount').textContent=n+' of 7 checked';$('habitBar').style.width=(n/7*100)+'%'}
+document.querySelectorAll('#habitList input').forEach(x=>x.onchange=habits);
+$('resetHabits').onclick=()=>{document.querySelectorAll('#habitList input').forEach(x=>x.checked=false);habits()};
+render();$('foodName').onchange();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
